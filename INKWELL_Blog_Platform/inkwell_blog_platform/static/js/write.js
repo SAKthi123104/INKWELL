@@ -1,0 +1,3 @@
+const f=document.getElementById("post-form");
+async function init(){const id=f.dataset.editId;if(!id)return;const r=await fetch(`/api/posts/${id}`);if(!r.ok){location.href="/";return;}const p=await r.json();["title","excerpt","category","cover_image","content"].forEach(k=>f.elements[k].value=p[k]||"");}
+f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries()),id=f.dataset.editId;const r=await fetch(id?`/api/posts/${id}`:"/api/posts",{method:id?"PUT":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});const out=await r.json();if(!r.ok){document.getElementById("form-error").textContent=out.error;return;}location.href=`/post/${out.id||id}`;};init();

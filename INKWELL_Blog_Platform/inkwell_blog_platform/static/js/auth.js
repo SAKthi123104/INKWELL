@@ -1,0 +1,2 @@
+function wire(id,url){const f=document.getElementById(id);if(!f)return;f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});const out=await r.json();if(!r.ok){document.getElementById("form-error").textContent=out.error;return;}location.href="/";};}
+wire("login-form","/api/login");wire("register-form","/api/register");
